@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gosystem — raccourcis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --bg-card: #1a222d;
+      --bg-card-hover: #232d3b;
+      --border: #2d3a4a;
+      --text: #e8edf4;
+      --text-muted: #8b9cb3;
+      --accent: #3ecf8e;
+      --accent-dim: rgba(62, 207, 142, 0.15);
+      --radius: 12px;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Outfit', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(62, 207, 142, 0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(45, 58, 74, 0.5), transparent);
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+    }
+    .lead {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 36em;
+      margin: 0;
+    }
+    .lead code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+    }
+    .grid {
+      display: grid;
+      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      box-shadow: var(--shadow);
+    }
+    a.card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(62, 207, 142, 0.35);
+      transform: translateY(-2px);
+    }
+    .slug {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .url {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      line-height: 1.4;
+    }
+    .empty {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+    .empty strong { color: var(--text); }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">Raccourcis locaux</div>
+      <h1>gosystem</h1>
+      <p class="lead">Clique un raccourci pour être redirigé, ou ouvre directement <code>http://{{.Host}}/&lt;slug&gt;</code> dans ton navigateur.</p>
+    </header>
+    {{if .Entries}}
+    <div class="grid">
+      {{range .Entries}}
+      <a class="card" href="http://{{$.Host}}/{{.Slug}}">
+        <div class="slug">/{{.Slug}}</div>
+        <div class="url">{{.Target}}</div>
+      </a>
+      {{end}}
+    </div>
+    {{else}}
+    <div class="empty">
+      <p><strong>Aucun raccourci pour l’instant.</strong><br>
+      Lance <code>gosystem sync</code> ou ajoute un fichier <code>redirects.json</code> dans le dossier données.</p>
+    </div>
+    {{end}}
+    <footer>
+      gosystem · hôte <strong>{{.Host}}</strong> · page générée localement
+    </footer>
+  </div>
+</body>
+</html>

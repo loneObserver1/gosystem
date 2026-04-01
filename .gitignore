@@ -1,0 +1,13 @@
+# Binaire compilé à la racine du dépôt uniquement
+/gosystem
+*.exe
+
+# Go
+*.test
+*.out
+vendor/
+
+# OS / IDE
+.DS_Store
+.idea/
+*.swp
